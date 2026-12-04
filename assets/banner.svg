@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="50%" stop-color="#141b33"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="stream-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stream-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ec4899" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bg-grad)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+
+  <!-- Ambient Glowing Orbs (Background) -->
+  <circle cx="220" cy="160" r="180" fill="url(#orb-1)">
+    <animate attributeName="cx" values="200;260;200" dur="10s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="980" cy="150" r="200" fill="url(#orb-2)">
+    <animate attributeName="cx" values="980;920;980" dur="12s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Animated Data Stream Paths (Background) -->
+  <path d="M 0 70 Q 300 30 600 70 T 1200 70" fill="none" stroke="url(#stream-grad-1)" stroke-width="2"/>
+  <path d="M 0 250 Q 300 290 600 250 T 1200 250" fill="none" stroke="url(#stream-grad-2)" stroke-width="2"/>
+
+  <!-- Animated Stream Particles -->
+  <circle r="4" fill="#38bdf8">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 0 70 Q 300 30 600 70 T 1200 70"/>
+  </circle>
+  <circle r="3" fill="#818cf8">
+    <animateMotion dur="7s" begin="1.5s" repeatCount="indefinite" path="M 0 70 Q 300 30 600 70 T 1200 70"/>
+  </circle>
+  <circle r="4" fill="#ec4899">
+    <animateMotion dur="6s" repeatCount="indefinite" path="M 0 250 Q 300 290 600 250 T 1200 250"/>
+  </circle>
+  <circle r="3" fill="#38bdf8">
+    <animateMotion dur="8s" begin="2s" repeatCount="indefinite" path="M 0 250 Q 300 290 600 250 T 1200 250"/>
+  </circle>
+
+  <!-- Foreground Title & Subtitle (Drawn Last so never hidden) -->
+  <rect x="140" y="78" width="920" height="164" rx="14" fill="#0b1021" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="600" y="148" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="0.5">
+    Awesome Batch &amp; Stream Data Transformation
+  </text>
+  <text x="600" y="192" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="400" fill="#cbd5e1">
+    Unified Batch ETL/ELT • Stateful Stream Processing • Incremental SQL • Open Lakehouse
+  </text>
+</svg>
